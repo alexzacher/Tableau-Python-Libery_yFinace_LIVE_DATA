@@ -1,0 +1,815 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1214.1327                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='470bd572397db1f851a25b8b3e780a7a1b80b3304a5d931a2f63ecabc310e498' _.fcp.WorkbookFingerprinting.true...creator-author-id='470bd572397db1f851a25b8b3e780a7a1b80b3304a5d931a2f63ecabc310e498' _.fcp.WorkbookFingerprinting.true...creator-license-type='free' _.fcp.WorkbookFingerprinting.true...creator-machine-id='31bb3807bb697dd681d913538cbded13aad1ad8461a6b6a2b8b35b86d952dc83' _.fcp.WorkbookFingerprinting.true...license-type='free' _.fcp.WorkbookFingerprinting.true...machine-id='31bb3807bb697dd681d913538cbded13aad1ad8461a6b6a2b8b35b86d952dc83' original-version='18.1' source-build='2026.3.3 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='dim__main__+' inline='true' name='federated.1cxnv081qb7y5u1gz7zza1ul553s' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='fact_prices_daily' name='textscan.0y9v2f10plz7b00zoewe30xvubto'>
+            <connection class='textscan' directory='Data/processed' filename='fact_prices_daily.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='dim_stocks_snapshot' name='textscan.15o44cm1tr2d9611xpa651mubb45'>
+            <connection class='textscan' directory='Data/processed' filename='dim_stocks_snapshot.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation join='left' type='join'>
+          <clause type='join'>
+            <expression op='='>
+              <expression op='[fact_prices_daily.csv].[ticker]' />
+              <expression op='[dim_stocks_snapshot.csv].[ticker]' />
+            </expression>
+          </clause>
+          <relation connection='textscan.0y9v2f10plz7b00zoewe30xvubto' name='fact_prices_daily.csv' table='[fact_prices_daily#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pt_BR' separator='&#9;'>
+              <column datatype='date' name='date' ordinal='0' />
+              <column datatype='string' name='ticker' ordinal='1' />
+              <column datatype='string' name='close' ordinal='2' />
+              <column datatype='string' name='high' ordinal='3' />
+              <column datatype='string' name='low' ordinal='4' />
+              <column datatype='integer' name='open' ordinal='5' />
+              <column datatype='integer' name='volume' ordinal='6' />
+              <column datatype='string' name='sector' ordinal='7' />
+              <column datatype='string' name='asset_type' ordinal='8' />
+              <column datatype='string' name='daily_return' ordinal='9' />
+              <column datatype='string' name='intraday_range_pct' ordinal='10' />
+              <column datatype='string' name='volume_ratio_20d' ordinal='11' />
+              <column datatype='string' name='rolling_vol_20d_pct' ordinal='12' />
+              <column datatype='string' name='bench_close' ordinal='13' />
+              <column datatype='string' name='bench_return' ordinal='14' />
+              <column datatype='string' name='indexed_100' ordinal='15' />
+              <column datatype='string' name='relative_strength_100' ordinal='16' />
+            </columns>
+          </relation>
+          <relation connection='textscan.15o44cm1tr2d9611xpa651mubb45' name='dim_stocks_snapshot.csv' table='[dim_stocks_snapshot#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pt_BR' separator='&#9;'>
+              <column datatype='string' name='ticker' ordinal='0' />
+              <column datatype='string' name='company_name' ordinal='1' />
+              <column datatype='string' name='sector' ordinal='2' />
+              <column datatype='string' name='country' ordinal='3' />
+              <column datatype='string' name='region' ordinal='4' />
+              <column datatype='string' name='sub_sector' ordinal='5' />
+              <column datatype='string' name='industry' ordinal='6' />
+              <column datatype='string' name='index_membership' ordinal='7' />
+              <column datatype='string' name='currency' ordinal='8' />
+              <column datatype='string' name='exchange' ordinal='9' />
+              <column datatype='string' name='current_price' ordinal='10' />
+              <column datatype='string' name='pe_trailing' ordinal='11' />
+              <column datatype='string' name='pe_forward' ordinal='12' />
+              <column datatype='string' name='dividend_yield_pct' ordinal='13' />
+              <column datatype='string' name='market_cap_b' ordinal='14' />
+              <column datatype='string' name='week_52_high' ordinal='15' />
+              <column datatype='string' name='week_52_low' ordinal='16' />
+              <column datatype='datetime' name='updated_at_utc' ordinal='17' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[asset_type]' value='[fact_prices_daily.csv].[asset_type]' />
+          <map key='[bench_close]' value='[fact_prices_daily.csv].[bench_close]' />
+          <map key='[bench_return]' value='[fact_prices_daily.csv].[bench_return]' />
+          <map key='[close]' value='[fact_prices_daily.csv].[close]' />
+          <map key='[company_name]' value='[dim_stocks_snapshot.csv].[company_name]' />
+          <map key='[country]' value='[dim_stocks_snapshot.csv].[country]' />
+          <map key='[currency]' value='[dim_stocks_snapshot.csv].[currency]' />
+          <map key='[current_price]' value='[dim_stocks_snapshot.csv].[current_price]' />
+          <map key='[daily_return]' value='[fact_prices_daily.csv].[daily_return]' />
+          <map key='[date]' value='[fact_prices_daily.csv].[date]' />
+          <map key='[dividend_yield_pct]' value='[dim_stocks_snapshot.csv].[dividend_yield_pct]' />
+          <map key='[exchange]' value='[dim_stocks_snapshot.csv].[exchange]' />
+          <map key='[high]' value='[fact_prices_daily.csv].[high]' />
+          <map key='[index_membership]' value='[dim_stocks_snapshot.csv].[index_membership]' />
+          <map key='[indexed_100]' value='[fact_prices_daily.csv].[indexed_100]' />
+          <map key='[industry]' value='[dim_stocks_snapshot.csv].[industry]' />
+          <map key='[intraday_range_pct]' value='[fact_prices_daily.csv].[intraday_range_pct]' />
+          <map key='[low]' value='[fact_prices_daily.csv].[low]' />
+          <map key='[market_cap_b]' value='[dim_stocks_snapshot.csv].[market_cap_b]' />
+          <map key='[open]' value='[fact_prices_daily.csv].[open]' />
+          <map key='[pe_forward]' value='[dim_stocks_snapshot.csv].[pe_forward]' />
+          <map key='[pe_trailing]' value='[dim_stocks_snapshot.csv].[pe_trailing]' />
+          <map key='[region]' value='[dim_stocks_snapshot.csv].[region]' />
+          <map key='[relative_strength_100]' value='[fact_prices_daily.csv].[relative_strength_100]' />
+          <map key='[rolling_vol_20d_pct]' value='[fact_prices_daily.csv].[rolling_vol_20d_pct]' />
+          <map key='[sector (dim_stocks_snapshot.csv)]' value='[dim_stocks_snapshot.csv].[sector]' />
+          <map key='[sector]' value='[fact_prices_daily.csv].[sector]' />
+          <map key='[sub_sector]' value='[dim_stocks_snapshot.csv].[sub_sector]' />
+          <map key='[ticker (dim_stocks_snapshot.csv)]' value='[dim_stocks_snapshot.csv].[ticker]' />
+          <map key='[ticker]' value='[fact_prices_daily.csv].[ticker]' />
+          <map key='[updated_at_utc]' value='[dim_stocks_snapshot.csv].[updated_at_utc]' />
+          <map key='[volume]' value='[fact_prices_daily.csv].[volume]' />
+          <map key='[volume_ratio_20d]' value='[fact_prices_daily.csv].[volume_ratio_20d]' />
+          <map key='[week_52_high]' value='[dim_stocks_snapshot.csv].[week_52_high]' />
+          <map key='[week_52_low]' value='[dim_stocks_snapshot.csv].[week_52_low]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;pt_BR&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;R$&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;\\t&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pt_BR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot;.&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[date]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ticker</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ticker]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>ticker</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>close</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[close]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>close</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>high</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[high]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>high</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>low</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[low]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>low</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>open</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[open]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>open</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>volume</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[volume]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>volume</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>asset_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[asset_type]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>asset_type</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>daily_return</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[daily_return]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>daily_return</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>intraday_range_pct</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[intraday_range_pct]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>intraday_range_pct</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>volume_ratio_20d</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[volume_ratio_20d]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>volume_ratio_20d</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rolling_vol_20d_pct</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[rolling_vol_20d_pct]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>rolling_vol_20d_pct</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bench_close</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bench_close]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>bench_close</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bench_return</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bench_return]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>bench_return</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>indexed_100</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[indexed_100]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>indexed_100</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>relative_strength_100</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[relative_strength_100]</local-name>
+            <parent-name>[fact_prices_daily.csv]</parent-name>
+            <remote-alias>relative_strength_100</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;pt_BR&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;R$&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;\\t&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pt_BR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot;.&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ticker</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ticker (dim_stocks_snapshot.csv)]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>ticker</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>company_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[company_name]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>company_name</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector (dim_stocks_snapshot.csv)]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>country</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[country]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>country</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>sub_sector</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>industry</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[industry]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>industry</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>index_membership</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[index_membership]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>index_membership</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>currency</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[currency]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>currency</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>exchange</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[exchange]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>exchange</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>current_price</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[current_price]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>current_price</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pe_trailing</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[pe_trailing]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>pe_trailing</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pe_forward</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[pe_forward]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>pe_forward</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dividend_yield_pct</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[dividend_yield_pct]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>dividend_yield_pct</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>market_cap_b</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[market_cap_b]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>market_cap_b</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>week_52_high</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[week_52_high]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>week_52_high</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>week_52_low</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[week_52_low]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>week_52_low</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LPT_RBR' />
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>updated_at_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[updated_at_utc]</local-name>
+            <parent-name>[dim_stocks_snapshot.csv]</parent-name>
+            <remote-alias>updated_at_utc</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Close (Num)' datatype='real' name='[Calculation_1586057381052417]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='FLOAT(REPLACE([close], &apos;.&apos;, &apos;,&apos;))' />
+      </column>
+      <column caption='Is Last Day of Week ( boolean )' datatype='boolean' name='[Calculation_1586057381269506]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[date] = { FIXED [ticker], [Calculation_1750434326839297] : MAX(IF NOT ISNULL([Calculation_1586057381052417]) THEN [date] END) }' />
+      </column>
+      <column caption='Close Last Day of Week (real)' datatype='real' name='[Calculation_1586057381617667]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [date] = { FIXED [ticker], [Calculation_1750434326839297] : MAX(IF NOT ISNULL([Calculation_1586057381052417]) THEN [date] END) }&#13;&#10;THEN [Calculation_1586057381052417]&#13;&#10;END' />
+      </column>
+      <column caption='Week_end' datatype='datetime' name='[Calculation_1750434326839297]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEADD(&apos;day&apos;, 5, DATETRUNC(&apos;week&apos;, [date]))' />
+      </column>
+      <column caption='fact_prices_daily.csv' datatype='table' name='[__tableau_internal_object_id__].[fact_prices_daily.csv_51E3EB161FF04635B6B2BEF352CA22AF]' role='measure' type='quantitative' />
+      <column caption='Asset Type' datatype='string' name='[asset_type]' role='dimension' type='nominal' />
+      <column caption='Bench Close' datatype='string' name='[bench_close]' role='dimension' type='nominal' />
+      <column caption='Bench Return' datatype='string' name='[bench_return]' role='dimension' type='nominal' />
+      <column caption='Close' datatype='string' name='[close]' role='dimension' type='nominal' />
+      <column caption='Company Name' datatype='string' name='[company_name]' role='dimension' type='nominal' />
+      <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column caption='Currency' datatype='string' name='[currency]' role='dimension' type='nominal' />
+      <column caption='Current Price' datatype='string' name='[current_price]' role='dimension' type='nominal' />
+      <column caption='Daily Return' datatype='string' name='[daily_return]' role='dimension' type='nominal' />
+      <column caption='Date' datatype='date' name='[date]' role='dimension' type='ordinal' />
+      <column caption='Dividend Yield Pct' datatype='string' name='[dividend_yield_pct]' role='dimension' type='nominal' />
+      <column caption='Exchange' datatype='string' name='[exchange]' role='dimension' type='nominal' />
+      <column caption='High' datatype='string' name='[high]' role='dimension' type='nominal' />
+      <column caption='Index Membership' datatype='string' name='[index_membership]' role='dimension' type='nominal' />
+      <column caption='Indexed 100' datatype='string' name='[indexed_100]' role='dimension' type='nominal' />
+      <column caption='Industry' datatype='string' name='[industry]' role='dimension' type='nominal' />
+      <column caption='Intraday Range Pct' datatype='string' name='[intraday_range_pct]' role='dimension' type='nominal' />
+      <column caption='Low' datatype='string' name='[low]' role='dimension' type='nominal' />
+      <column caption='Market Cap B' datatype='string' name='[market_cap_b]' role='dimension' type='nominal' />
+      <column caption='Open' datatype='integer' name='[open]' role='dimension' type='ordinal' />
+      <column caption='Pe Forward' datatype='string' name='[pe_forward]' role='dimension' type='nominal' />
+      <column caption='Pe Trailing' datatype='string' name='[pe_trailing]' role='dimension' type='nominal' />
+      <column caption='Region' datatype='string' name='[region]' role='dimension' semantic-role='[Country].[Name]' type='nominal' />
+      <column caption='Relative Strength 100' datatype='string' name='[relative_strength_100]' role='dimension' type='nominal' />
+      <column caption='Rolling Vol 20D Pct' datatype='string' name='[rolling_vol_20d_pct]' role='dimension' type='nominal' />
+      <column caption='Sector (Dim Stocks Snapshot.Csv)' datatype='string' name='[sector (dim_stocks_snapshot.csv)]' role='dimension' type='nominal' />
+      <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+      <column caption='Sub Sector' datatype='string' name='[sub_sector]' role='dimension' type='nominal' />
+      <column caption='Ticker (Dim Stocks Snapshot.Csv)' datatype='string' name='[ticker (dim_stocks_snapshot.csv)]' role='dimension' type='nominal' />
+      <column caption='Ticker' datatype='string' name='[ticker]' role='dimension' type='nominal' />
+      <column caption='Updated At Utc' datatype='datetime' name='[updated_at_utc]' role='dimension' type='ordinal' />
+      <column caption='Volume' datatype='integer' name='[volume]' role='measure' type='quantitative' />
+      <column caption='Volume Ratio 20D' datatype='string' name='[volume_ratio_20d]' role='dimension' type='nominal' />
+      <column caption='Week 52 High' datatype='string' name='[week_52_high]' role='dimension' type='nominal' />
+      <column caption='Week 52 Low' datatype='string' name='[week_52_low]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Ireland&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='fact_prices_daily.csv' id='fact_prices_daily.csv_51E3EB161FF04635B6B2BEF352CA22AF'>
+            <properties context=''>
+              <relation join='left' type='join'>
+                <clause type='join'>
+                  <expression op='='>
+                    <expression op='[fact_prices_daily.csv].[ticker]' />
+                    <expression op='[dim_stocks_snapshot.csv].[ticker]' />
+                  </expression>
+                </clause>
+                <relation connection='textscan.0y9v2f10plz7b00zoewe30xvubto' name='fact_prices_daily.csv' table='[fact_prices_daily#csv]' type='table'>
+                  <columns character-set='UTF-8' header='yes' locale='pt_BR' separator='&#9;'>
+                    <column datatype='date' name='date' ordinal='0' />
+                    <column datatype='string' name='ticker' ordinal='1' />
+                    <column datatype='string' name='close' ordinal='2' />
+                    <column datatype='string' name='high' ordinal='3' />
+                    <column datatype='string' name='low' ordinal='4' />
+                    <column datatype='integer' name='open' ordinal='5' />
+                    <column datatype='integer' name='volume' ordinal='6' />
+                    <column datatype='string' name='sector' ordinal='7' />
+                    <column datatype='string' name='asset_type' ordinal='8' />
+                    <column datatype='string' name='daily_return' ordinal='9' />
+                    <column datatype='string' name='intraday_range_pct' ordinal='10' />
+                    <column datatype='string' name='volume_ratio_20d' ordinal='11' />
+                    <column datatype='string' name='rolling_vol_20d_pct' ordinal='12' />
+                    <column datatype='string' name='bench_close' ordinal='13' />
+                    <column datatype='string' name='bench_return' ordinal='14' />
+                    <column datatype='string' name='indexed_100' ordinal='15' />
+                    <column datatype='string' name='relative_strength_100' ordinal='16' />
+                  </columns>
+                </relation>
+                <relation connection='textscan.15o44cm1tr2d9611xpa651mubb45' name='dim_stocks_snapshot.csv' table='[dim_stocks_snapshot#csv]' type='table'>
+                  <columns character-set='UTF-8' header='yes' locale='pt_BR' separator='&#9;'>
+                    <column datatype='string' name='ticker' ordinal='0' />
+                    <column datatype='string' name='company_name' ordinal='1' />
+                    <column datatype='string' name='sector' ordinal='2' />
+                    <column datatype='string' name='country' ordinal='3' />
+                    <column datatype='string' name='region' ordinal='4' />
+                    <column datatype='string' name='sub_sector' ordinal='5' />
+                    <column datatype='string' name='industry' ordinal='6' />
+                    <column datatype='string' name='index_membership' ordinal='7' />
+                    <column datatype='string' name='currency' ordinal='8' />
+                    <column datatype='string' name='exchange' ordinal='9' />
+                    <column datatype='string' name='current_price' ordinal='10' />
+                    <column datatype='string' name='pe_trailing' ordinal='11' />
+                    <column datatype='string' name='pe_forward' ordinal='12' />
+                    <column datatype='string' name='dividend_yield_pct' ordinal='13' />
+                    <column datatype='string' name='market_cap_b' ordinal='14' />
+                    <column datatype='string' name='week_52_high' ordinal='15' />
+                    <column datatype='string' name='week_52_low' ordinal='16' />
+                    <column datatype='datetime' name='updated_at_utc' ordinal='17' />
+                  </columns>
+                </relation>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 2'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='dim__main__+' name='federated.1cxnv081qb7y5u1gz7zza1ul553s' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1cxnv081qb7y5u1gz7zza1ul553s'>
+            <column-instance column='[ticker]' derivation='None' name='[none:ticker:nk]' pivot='key' type='nominal' />
+            <column caption='Ticker' datatype='string' name='[ticker]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1cxnv081qb7y5u1gz7zza1ul553s].[none:ticker:nk]' value='212' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1cxnv081qb7y5u1gz7zza1ul553s].[none:ticker:nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{0F0AA8EF-D844-4EFA-8C05-BCE95D66A5C0}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Sheet 2'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{40E72E93-7DAC-43E8-AF3C-DACF4C2BADDC}' />
+    </window>
+  </windows>
+</workbook>
